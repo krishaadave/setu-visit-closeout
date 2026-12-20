@@ -267,9 +267,9 @@ async function startRec(){
 function stopRec(){listening=false;if(recog){try{recog.stop()}catch(_){}}render()}
 function useSample(n){transcript=n===1?SAMPLE1:SAMPLE2;interim='';step=2;render()}
 function structureNow(){const ta=$('tarea');if(ta)transcript=ta.value.trim();if(!transcript){render('The note is empty - speak, type, or load a sample first.');return}fields=extractFields(transcript);Object.values(fields).forEach(f=>{f.orig=f.v;f.origStatus=f.status;});step=3;render()}
-function fieldVal(k){const el=$('f_'+k);if(!el||!fields||!fields[k])return;const nv=el.value;const orig=(fields[k].orig!==undefined)?fields[k].orig:fields[k].v;if(nv!==orig)fields[k].status='edited';else fields[k].status=fields[k].origStatus||'review';fields[k].v=nv;const bd=$('bd_'+k);if(bd)bd.outerHTML=badge(fields[k].status,k);const nm=$('fm_'+k);if(nm)nm.style.display=el.value.trim()?'none':'';}
+function fieldVal(k){const el=$('f_'+k);if(!el||!fields||!fields[k])return;const dflt=el.getAttribute('data-default');const nv=(dflt&&el.value==='')?dflt:el.value;const orig=(fields[k].orig!==undefined)?fields[k].orig:fields[k].v;if(nv!==orig)fields[k].status='edited';else fields[k].status=fields[k].origStatus||'review';fields[k].v=nv;const bd=$('bd_'+k);if(bd)bd.outerHTML=badge(fields[k].status,k);const nm=$('fm_'+k);if(nm)nm.style.display=el.value.trim()?'none':'';}
 const FIELD_KEYS=['beneficiary','age','visit_type','bp','weight','fever','danger','referral','advice','followup'];
-function collectFields(){FIELD_KEYS.forEach(k=>{const el=$('f_'+k);if(el&&fields&&fields[k])fields[k].v=el.value;})}
+function collectFields(){FIELD_KEYS.forEach(k=>{const el=$('f_'+k);if(el&&fields&&fields[k]){const d=el.getAttribute('data-default');fields[k].v=(d&&el.value==='')?d:el.value;}})}
 function confirmReport(){if(!fields)return;collectFields();step=4;render()}
 function readBack(){
   if(!('speechSynthesis' in window)){render('Read-back cannot play: this browser has no speech output. Please read the summary below yourself before saving.');return}
@@ -333,7 +333,8 @@ function render(flash){
         ctl=`<select id="f_${k}" onchange="fieldVal('${k}')">`+VT_OPTIONS.map(o=>`<option value="${o}"${fields[k].v===o?' selected':''}>${o||'Not stated - choose'}</option>`).join('')+`</select>`;
       }else{
         const raw=String(fields[k].v||'');note=isFieldNote(raw)?raw:'';
-        ctl=`<input id="f_${k}" value="${esc(note?'':raw)}" oninput="fieldVal('${k}')">`;
+        const isDefault=raw==='not stated';
+        ctl=`<input id="f_${k}" value="${esc(note||isDefault?'':raw)}"${isDefault?' placeholder="not stated" data-default="not stated"':''} oninput="fieldVal('${k}')">`;
       }
       h+=`<div class="frow"><label>${L[k]}</label>${ctl}${badge(fields[k].status,k)}${note?`<div class="fmsg" id="fm_${k}">${esc(note)}</div>`:''}</div>`;
     });
