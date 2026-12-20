@@ -79,8 +79,13 @@ and one that does not, and it is the reason a blank is never silently filled.
 A record cannot be saved until the worker ticks that she checked every field
 against the spoken note (D7, D12). The check is in `canSave(fields, acknowledged)`
 and it is not a warning dialog: the save action is disabled until the confirmation
-exists. A field still in review does not block saving; it is shown to her as a
-count, and her confirmation is what makes it her record rather than the tool's.
+exists.
+
+What blocks the save is the absence of the tick, not the presence of a flagged
+field. A field still in review is shown to her as a count and does not stop her
+ticking; the tick is her statement that she has checked those fields too and
+settled them herself. That is the difference between the tool refusing to save and
+the tool saving something she has not read.
 
 The record also keeps the note it was built from, so any field can be traced back
 to the words the worker actually spoke.
@@ -97,7 +102,10 @@ Stated here so the gap is not mistaken for a feature:
   traced by reading it. The demo does not highlight the phrase each value came
   from; that view is specified (F4) and not built.
 - **Offline capture and sync.** Specified, not built. The demo stores records in
-  the browser's local storage and nothing leaves the device.
+  the browser's local storage and the app itself sends nothing anywhere. The one
+  exception is voice capture: in internet mode the browser's speech service
+  processes the audio while the worker speaks, which the demo says on screen, and
+  which is why on-device recognition is offered where the browser supports it.
 - **Extraction on real field speech.** All testing so far used fictional notes and
   synthetic audio. There is no accuracy number here, and none is claimed.
 
