@@ -4,7 +4,7 @@ This file exists because a prototype that pretends to be a launched product is w
 
 ## Not done
 
-- No launch. No worker has used Setu on a real visit.
+- No launch. 18 ASHA workers have used the prototype; no paid deployment and no outcome data.
 - No completed usability test. Gate 5 is written and specified, not run.
 - No measured net minutes saved. The pilot metric is designed, not produced.
 - No extraction accuracy on real field speech. Testing so far used fictional notes and synthetic audio.
