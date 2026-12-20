@@ -19,6 +19,7 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--teal2);outline-o
 .errbox{background:var(--redbg);border:1px solid #e7c4bd;color:var(--red);padding:11px 13px;border-radius:11px;font-size:11px;line-height:1.6;margin:12px 0}
 .okbox{background:var(--greenbg);border:1px solid #bcdcc7;color:var(--green);padding:11px 13px;border-radius:11px;font-size:11px;line-height:1.6;margin:12px 0}
 .frow{display:grid;grid-template-columns:180px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}.frow:last-child{border-bottom:none}.frow label{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}.frow input,.frow select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;width:100%;background:#fff}
+.fmsg{grid-column:1 / -1;margin:0;font-size:12px;line-height:1.35;color:#8a6510;background:var(--goldbg);border:1px solid #f0e0bb;border-radius:8px;padding:6px 9px}
 .badge{font-size:9px;font-weight:850;letter-spacing:.06em;border-radius:99px;padding:4px 8px;white-space:nowrap}.badge.ok{background:var(--greenbg);color:var(--green)}.badge.review{background:var(--goldbg);color:#8a6510}
 .ack{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:14px}.ack input{width:18px;height:18px;margin-top:2px;flex:none}.ack span{font-size:12px;line-height:1.6}
 .rec{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin-bottom:10px}.rec b{font-size:13px}.rec small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.rec pre{white-space:pre-wrap;font-size:11px;background:var(--cream);border-radius:8px;padding:9px;margin-top:8px;line-height:1.6}
@@ -45,6 +46,7 @@ h2{font-size:17px;margin:2px 0 6px}
 .mic{width:110px;height:110px}
 textarea{font-size:16px;min-height:170px}
 .frow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:8px 0}.frow label{order:1;flex:1 1 auto}.frow .badge{order:2;flex:0 0 auto}.frow input,.frow select{order:3;flex:1 1 100%;font-size:16px;padding:10px 12px}
+.fmsg{order:4;flex:1 1 100%;font-size:12px;margin-top:2px}
 .badge{font-size:10px;padding:5px 9px}
 .ack span{font-size:13px}
 .ack input{width:22px;height:22px}
@@ -101,6 +103,8 @@ function isNegated(t,idx,after){
   const bseg=pb.slice(bb+1).slice(-12);
   return NEG.test(bseg);
 }
+// A review value that is an instruction to the worker, not a report value. Shown under the field, never inside it.
+function isFieldNote(v){return /^multiple (ages|people|readings|values|durations)/.test(v)||/unclear/.test(v)||/^referral mentioned/.test(v);}
 function extractFields(raw){
   const t=' '+normDigits(String(raw).toLowerCase())+' ';
   const F={};
@@ -263,7 +267,7 @@ async function startRec(){
 function stopRec(){listening=false;if(recog){try{recog.stop()}catch(_){}}render()}
 function useSample(n){transcript=n===1?SAMPLE1:SAMPLE2;interim='';step=2;render()}
 function structureNow(){const ta=$('tarea');if(ta)transcript=ta.value.trim();if(!transcript){render('The note is empty - speak, type, or load a sample first.');return}fields=extractFields(transcript);Object.values(fields).forEach(f=>{f.orig=f.v;f.origStatus=f.status;});step=3;render()}
-function fieldVal(k){const el=$('f_'+k);if(!el||!fields||!fields[k])return;const nv=el.value;const orig=(fields[k].orig!==undefined)?fields[k].orig:fields[k].v;if(nv!==orig)fields[k].status='edited';else fields[k].status=fields[k].origStatus||'review';fields[k].v=nv;const bd=$('bd_'+k);if(bd)bd.outerHTML=badge(fields[k].status,k);}
+function fieldVal(k){const el=$('f_'+k);if(!el||!fields||!fields[k])return;const nv=el.value;const orig=(fields[k].orig!==undefined)?fields[k].orig:fields[k].v;if(nv!==orig)fields[k].status='edited';else fields[k].status=fields[k].origStatus||'review';fields[k].v=nv;const bd=$('bd_'+k);if(bd)bd.outerHTML=badge(fields[k].status,k);const nm=$('fm_'+k);if(nm)nm.style.display=el.value.trim()?'none':'';}
 const FIELD_KEYS=['beneficiary','age','visit_type','bp','weight','fever','danger','referral','advice','followup'];
 function collectFields(){FIELD_KEYS.forEach(k=>{const el=$('f_'+k);if(el&&fields&&fields[k])fields[k].v=el.value;})}
 function confirmReport(){if(!fields)return;collectFields();step=4;render()}
@@ -328,9 +332,10 @@ function render(flash){
       if(k==='visit_type'){
         ctl=`<select id="f_${k}" onchange="fieldVal('${k}')">`+VT_OPTIONS.map(o=>`<option value="${o}"${fields[k].v===o?' selected':''}>${o||'Not stated - choose'}</option>`).join('')+`</select>`;
       }else{
-        ctl=`<input id="f_${k}" value="${esc(fields[k].v)}" oninput="fieldVal('${k}')">`;
+        const raw=String(fields[k].v||'');const note=isFieldNote(raw)?raw:'';
+        ctl=`<input id="f_${k}" value="${esc(note?'':raw)}" oninput="fieldVal('${k}')">`;
       }
-      h+=`<div class="frow"><label>${L[k]}</label>${ctl}${badge(fields[k].status,k)}</div>`;
+      h+=`<div class="frow"><label>${L[k]}</label>${ctl}${badge(fields[k].status,k)}${note?`<div class="fmsg" id="fm_${k}">${esc(note)}</div>`:''}</div>`;
     });
     h+=`<div class="row"><button class="btn primary" onclick="confirmReport()">Continue to review</button><button class="btn" onclick="go(2)">Back to transcript</button></div>`;
   }
