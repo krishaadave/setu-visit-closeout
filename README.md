@@ -79,11 +79,20 @@ An earlier deployment on a different host is frozen at an older build. It is not
 
 What it does: capture a visit note by speaking or by typing, check the transcript, get a structured draft where each field is marked AUTO-FILLED or NEEDS REVIEW, edit it, read it back, tick the confirmation, and save. Records stay in this browser only.
 
+![The visit closeout loop with the confirmation gate](docs/closeout-flow.svg)
+
+*The closeout loop, with the confirmation gate before the saved report. The stages are the rules in [core/setu-core.js](core/setu-core.js) and [core/rules.md](core/rules.md); nothing in this diagram is a measured outcome.*
+
+
 What it is not: structuring is rule-based pattern matching on the device, not a language model. Voice capture uses the browser's speech service. The data is fictional and it is not a medical device.
 
 ## The rules as code and as data
 
 The demo is the runnable artefact, but one HTML file is a poor place to read a rule set or to test one, so the rules are also here as code and as data:
+![The ten report fields and their two states](docs/report-schema.svg)
+
+*The ten fields and the note each one is filled from, with the two states a field can end in. The field list and states are [schema/report_schema.json](schema/report_schema.json).*
+
 
 - `core/setu-core.js` is the demo's parser, copied verbatim, with a module export and the confirmation gate helper added. It has no DOM dependencies, so it runs under Node.
 - `schema/report_schema.json` names the ten fields, the three states, the gate and the invariants.
