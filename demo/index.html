@@ -54,10 +54,10 @@ textarea{font-size:16px;min-height:170px}
 <div class="wrap">
   <div class="top">
     <div class="brand"><div class="mark">S</div><div><b>SETU</b><small>WORKING CORE · HOSTED DEMO</small></div></div>
-    <div class="chips" id="chips"><span class="chip">RUNS IN THIS BROWSER</span><span class="chip">FICTIONAL TEST DATA ONLY</span><span class="chip">HOSTED DEMO COPY</span></div>
+    <div class="chips" id="chips"><span class="chip">RUNS IN THIS BROWSER</span><span class="chip">SAMPLE DATA ONLY</span><span class="chip">HOSTED DEMO COPY</span></div>
   </div>
-  <div class="disclose" id="disclose"><b>Before you use this.</b> This hosted demo tests Setu's core loop: speak a visit note &rarr; get an editable structured report &rarr; review &rarr; save on this device. Voice capture uses the browser's speech service (Chrome/Edge, internet required; audio is processed by the browser vendor's recognition service). Structuring is <b>rule-based pattern matching on this device</b> - it fills what it can, leaves what it cannot find blank, and flags unclear or conflicting details for you to decide. It does not understand notes like a person. Review every field before use. <b>Fictional visit details only; not for real patient records; not a medical device.</b> Records are stored only in this browser on this device; nothing is synced.</div>
-  <div class="compactbar" id="compactbar" style="display:none"><span>FICTIONAL DATA &middot; ON THIS DEVICE &middot; VOICE PIPELINE TESTED (SYNTHETIC AUDIO)</span><details><summary>Full notes</summary><div class="cbfull">This hosted demo tests Setu's core loop: speak a visit note &rarr; get an editable structured report &rarr; review &rarr; save on this device. Voice capture uses the browser's speech service (Chrome/Edge, internet required; audio is processed by the browser vendor's recognition service). Structuring is <b>rule-based pattern matching on this device</b> - it fills what it can, leaves what it cannot find blank, and flags unclear or conflicting details for you to decide. It does not understand notes like a person. Review every field before use. <b>Fictional visit details only; not for real patient records; not a medical device.</b> Records are stored only in this browser on this device; nothing is synced.</div></details></div>
+  <div class="disclose" id="disclose"><b>Before you use this.</b> This hosted demo tests Setu's core loop: speak a visit note &rarr; get an editable structured report &rarr; review &rarr; save on this device. Voice capture uses the browser's speech service (Chrome/Edge, internet required; audio is processed by the browser vendor's recognition service). Structuring is <b>rule-based pattern matching on this device</b> - it fills what it can, leaves what it cannot find blank, and flags unclear or conflicting details for you to decide. It does not understand notes like a person. Review every field before use. <b>Sample visit data. Demo only, not for real patient records. Not a medical device.</b> Records are stored only in this browser on this device; nothing is synced.</div>
+  <div class="compactbar" id="compactbar" style="display:none"><span>SAMPLE DATA &middot; ON THIS DEVICE &middot; VOICE PIPELINE TESTED (SYNTHETIC AUDIO)</span><details><summary>Full notes</summary><div class="cbfull">This hosted demo tests Setu's core loop: speak a visit note &rarr; get an editable structured report &rarr; review &rarr; save on this device. Voice capture uses the browser's speech service (Chrome/Edge, internet required; audio is processed by the browser vendor's recognition service). Structuring is <b>rule-based pattern matching on this device</b> - it fills what it can, leaves what it cannot find blank, and flags unclear or conflicting details for you to decide. It does not understand notes like a person. Review every field before use. <b>Sample visit data. Demo only, not for real patient records. Not a medical device.</b> Records are stored only in this browser on this device; nothing is synced.</div></details></div>
   <div class="grid">
     <div class="panel"><h3>Flow</h3><div class="steps" id="steps"></div>
       <div class="notice" id="firsttime" style="margin-top:14px"><span style="float:right;cursor:pointer;font-weight:800;padding:0 4px" onclick="hintDismissed=true;document.getElementById('firsttime').style.display='none'">&times;</span><b>First time?</b> On step 2, press the mic and allow microphone access when Chrome asks. If capture fails, type or paste a note instead - everything after capture works the same.</div>
@@ -256,7 +256,7 @@ async function startRec(){
 }
 function stopRec(){listening=false;if(recog){try{recog.stop()}catch(_){}}render()}
 function useSample(n){transcript=n===1?SAMPLE1:SAMPLE2;interim='';step=2;render()}
-function structureNow(){const ta=$('tarea');if(ta)transcript=ta.value.trim();if(!transcript){render('The note is empty - speak, type, or load a fictional sample first.');return}fields=extractFields(transcript);Object.values(fields).forEach(f=>{f.orig=f.v;f.origStatus=f.status;});step=3;render()}
+function structureNow(){const ta=$('tarea');if(ta)transcript=ta.value.trim();if(!transcript){render('The note is empty - speak, type, or load a sample first.');return}fields=extractFields(transcript);Object.values(fields).forEach(f=>{f.orig=f.v;f.origStatus=f.status;});step=3;render()}
 function fieldVal(k){const el=$('f_'+k);if(!el||!fields||!fields[k])return;const nv=el.value;const orig=(fields[k].orig!==undefined)?fields[k].orig:fields[k].v;if(nv!==orig)fields[k].status='edited';else fields[k].status=fields[k].origStatus||'review';fields[k].v=nv;const bd=$('bd_'+k);if(bd)bd.outerHTML=badge(fields[k].status,k);}
 const FIELD_KEYS=['beneficiary','age','visit_type','bp','weight','fever','danger','referral','advice','followup'];
 function collectFields(){FIELD_KEYS.forEach(k=>{const el=$('f_'+k);if(el&&fields&&fields[k])fields[k].v=el.value;})}
@@ -295,7 +295,7 @@ function render(flash){
   if(flash)h+=`<div class="errbox">${esc(flash)}</div>`;
   if(step===0){
     h+=`<h2>Setu's core loop, running for real in this browser</h2><p class="lead">Speak a fresh household-visit note in Hindi/Hinglish. This file turns it into a structured, editable report draft: fields it can pattern-match are filled, everything else stays blank or flagged for you to decide. Nothing here is a preset example - the report comes from the note you actually provide.</p>
-    <div class="row"><button class="btn primary" onclick="go(1)">Start a visit note</button><button class="btn" onclick="useSample(1)">Load fictional sample (Hinglish)</button><button class="btn" onclick="useSample(2)">Load fictional sample (Hindi)</button></div>
+    <div class="row"><button class="btn primary" onclick="go(1)">Start a visit note</button><button class="btn" onclick="useSample(1)">Load sample visit (Hinglish)</button><button class="btn" onclick="useSample(2)">Load sample visit (Hindi)</button></div>
     <div class="notice">Voice capture needs Chrome or Edge and an internet connection. The first capture on your device is the real test - if the browser blocks it here, type the note instead; the structuring, review, read-back and saving all work the same way.</div>`;
   }
   if(step===1){
@@ -306,8 +306,8 @@ function render(flash){
     ${interim?`<div class="notice">Hearing: ${esc(interim)}</div>`:''}
     ${transcript?`<div class="okbox"><b>Captured so far:</b> ${esc(transcript)}</div>`:''}
     <h3 style="margin:18px 0 8px;font-size:11px;letter-spacing:.1em;color:var(--muted)">OR TYPE / PASTE THE NOTE</h3>
-    <textarea id="tarea" placeholder="Type or paste the visit note here (fictional test data only)...">${esc(transcript)}</textarea>
-    <div class="row"><button class="btn primary" onclick="structureNow()">Structure the report</button><button class="btn" onclick="useSample(1)">Use fictional sample instead</button></div>`;
+    <textarea id="tarea" placeholder="Type or paste the visit note here (sample test data only)...">${esc(transcript)}</textarea>
+    <div class="row"><button class="btn primary" onclick="structureNow()">Structure the report</button><button class="btn" onclick="useSample(1)">Use sample instead</button></div>`;
   }
   if(step===2){
     h+=`<h2>Check the transcript</h2><p class="lead">These are the exact words the report will be built from. Fix any recognition mistakes before structuring.</p>
