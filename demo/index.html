@@ -111,10 +111,16 @@ function extractFields(raw){
   if(m&&!NAME_STOP.has(m[1].trim())) F.beneficiary=review(titleCase(m[1].trim()));
   if(!F.beneficiary){ m=t.match(/visited\s+([a-z]+(?:\s+(?:bai|ben|devi|bhabi|kumari))?)/); if(m&&!NAME_STOP.has(m[1].trim())) F.beneficiary=review(titleCase(m[1].trim())); }
   if(!F.beneficiary){ m=t.match(/([\u0900-\u097F]{2,}(?:\s+(?:\u092C\u093E\u0908|\u092C\u0947\u0928|\u0926\u0947\u0935\u0940))?)\s+\u0915\u0947\s+(?:\u0918\u0930|\u092F\u0939\u093E\u0901|\u092F\u0939\u093E\u0902)/); if(m) F.beneficiary=review(m[1].trim()); }
+  {const nm=[...new Set([...t.matchAll(/([a-z]+(?:\s+(?:bai|ben|devi|bhabi|kumari))?)\s+ke\s+(?:ghar|yahan|gahr)/g)].map(x=>x[1].trim()).filter(x=>!NAME_STOP.has(x)))];
+   const hnm=[...new Set([...t.matchAll(/([\u0900-\u097F]{2,}(?:\s+(?:\u092C\u093E\u0908|\u092C\u0947\u0928|\u0926\u0947\u0935\u0940))?)\s+\u0915\u0947\s+(?:\u0918\u0930|\u092F\u0939\u093E\u0901|\u092F\u0939\u093E\u0902)/g)].map(x=>x[1].trim()))];
+   const nmAll=[...nm,...hnm];
+   if(nmAll.length>1) F.beneficiary=review('multiple people mentioned: '+nmAll.map(titleCase).join(' and ')+' - type who this report is for');}
   if(!F.beneficiary) F.beneficiary=review('');
   // Age
   m=t.match(new RegExp('umar\\s*(\\d{1,3}|'+AGE_WORD_ALT+')'))||t.match(new RegExp('age\\s*(\\d{1,3}|'+AGE_WORD_ALT+')'))||t.match(new RegExp('(\\d{1,3}|'+AGE_WORD_ALT+')\\s*(?:saal|sal|years?|yrs?)\\b'))||t.match(new RegExp('उम्र\\s*(\\d{1,3}|'+AGE_WORD_ALT+')'))||t.match(new RegExp('(\\d{1,3}|'+AGE_WORD_ALT+')\\s*साल'));
-  if(m){const an=word2num(m[1]);F.age=an?filled(String(an)):review('age unclear - enter manually')} else F.age=review('');
+  {const ag=[...new Set([...t.matchAll(/(?:umar|age|\u0909\u092E\u094D\u0930)\s*(\d{1,3})/g)].map(x=>x[1]))];
+   if(ag.length>1){F.age=review('multiple ages mentioned: '+ag.join(' and ')+' - type the right one');m=null;var _ageMulti=true;}}
+  if(typeof _ageMulti==='undefined'&&m){const an=word2num(m[1]);F.age=an?filled(String(an)):review('age unclear - enter manually')} else if(typeof _ageMulti==='undefined') F.age=review('');
   // Visit type: only filled on clear keywords; otherwise blank for the user to choose
   if(/garbhvati|garbh|pregnant|pregnancy|anc\b|\u0917\u0930\u094D\u092D\u0935\u0924\u0940|\u0917\u0930\u094D\u092D/.test(t)) F.visit_type=filled('Pregnancy (ANC)');
   else if(/bac+c?ha|bachcha|bacha|bachchi|shishu|newborn|navjat|baby|infant|\u092C\u091A\u094D\u091A\u093E|\u092C\u091A\u094D\u091A\u0940|\u0936\u093F\u0936\u0941|\u0928\u0935\u091C\u093E\u0924/.test(t)) F.visit_type=filled('Child / newborn');
