@@ -1,0 +1,133 @@
+{
+  "$comment": "STATUS: reconstructed for publication, 20 December 2026. This is the fixed report schema the working core in demo/index.html produces, written out as data. The demo is the source of truth for behaviour; this file names the fields and the states so they can be checked. Nothing here is a clinical standard or a government form: it is the schema this prototype uses, with one field per fact the visit note has to carry.",
+  "schema_version": "1.0",
+  "report_type": "household visit report",
+  "one_record_is": "one visit, one household, one worker",
+  "statuses": {
+    "filled": "a pattern in the note matched and a value was written. Still needs checking: AUTO-FILLED is not VERIFIED.",
+    "review": "the note did not settle this field, or it contradicted itself. The worker decides. Never guessed.",
+    "edited": "the worker changed a value the rules wrote. The record keeps the fact that it was edited."
+  },
+  "fields": [
+    {
+      "key": "beneficiary",
+      "label": "Beneficiary",
+      "type": "string",
+      "populated_by": "rule proposes a name found next to a household phrase ('X ke ghar', 'visited X', Hindi equivalents)",
+      "status_when_found": "review",
+      "status_when_unset": "review",
+      "never_guessed": true,
+      "why": "D7: the name goes on the record under the worker's accountability, so the rules may propose it and may not assert it. A note naming two people becomes a question, not a pick."
+    },
+    {
+      "key": "age",
+      "label": "Age",
+      "type": "integer",
+      "unit": "years",
+      "populated_by": "a number or a number word after 'umar' or 'age', or before 'saal' / 'years'",
+      "status_when_unset": "review",
+      "never_guessed": true,
+      "why": "Two ages in one note become 'multiple ages mentioned ... type the right one'. The rules never choose (D5)."
+    },
+    {
+      "key": "visit_type",
+      "label": "Visit type",
+      "type": "enum",
+      "allowed_values": ["", "Routine", "Pregnancy (ANC)", "Child / newborn", "Other"],
+      "populated_by": "keyword match for pregnancy or newborn terms, in English, Hinglish or Devanagari",
+      "status_when_unset": "review",
+      "never_guessed": true,
+      "why": "Only filled on a clear keyword. Otherwise blank and left for the worker to choose, because a wrong visit type misroutes the whole report."
+    },
+    {
+      "key": "bp",
+      "label": "Blood pressure",
+      "type": "string",
+      "unit": "mmHg",
+      "format": "systolic/diastolic",
+      "populated_by": "a pair of plausible readings (systolic 60-260, diastolic 30-180, systolic above diastolic)",
+      "status_when_unset": "review",
+      "never_guessed": true,
+      "why": "Every reading in the note is collected. More than one becomes a question, because the household correcting itself mid-visit is normal (D5). A machine the worker says did not work is recorded as Not measured (D4)."
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "type": "string",
+      "unit": "kg",
+      "populated_by": "a number followed by kg, kilo or kilogram",
+      "status_when_unset": "review",
+      "never_guessed": true,
+      "why": "A denied or failed measurement is Not measured, which is a state, not a blank (D4)."
+    },
+    {
+      "key": "fever",
+      "label": "Fever duration",
+      "type": "string",
+      "unit": "days",
+      "populated_by": "a number or number word next to 'din' / 'days' and a fever term, in either order",
+      "status_when_unset": "review",
+      "never_guessed": true,
+      "why": "A denied fever is Not reported (denied in note), never blank and never zero (D4). Two durations become a question (D5)."
+    },
+    {
+      "key": "danger",
+      "label": "Danger signs",
+      "type": "string",
+      "format": "comma separated list",
+      "populated_by": "seven sign categories: breathlessness, dizziness, bleeding, pain, swelling, vomiting, loss of consciousness",
+      "status_when_unset": "review",
+      "never_guessed": true,
+      "why": "A sign counts only if at least one mention is not negated. If every mention is negated the field says None reported (denied: ...) rather than blank."
+    },
+    {
+      "key": "referral",
+      "label": "Referral",
+      "type": "enum",
+      "allowed_values": ["", "PHC", "Hospital", "None (denied in note)"],
+      "populated_by": "a referral term plus a destination",
+      "status_when_unset": "review",
+      "never_guessed": true,
+      "why": "A referral with two destinations becomes a question. A denied referral is recorded as denied (D4)."
+    },
+    {
+      "key": "advice",
+      "label": "Advice given",
+      "type": "string",
+      "format": "comma separated list",
+      "populated_by": "rest, ORS, IFA or iron, and medicine terms",
+      "status_when_unset": "review",
+      "never_guessed": true,
+      "why": "Medicine is recorded as 'medicine mentioned - confirm details', because the note rarely carries a dose and the schema will not invent one."
+    },
+    {
+      "key": "followup",
+      "label": "Follow-up",
+      "type": "string",
+      "populated_by": "the phrase after 'agli visit' or 'next visit', up to the end of the clause",
+      "status_when_unset": "review",
+      "never_guessed": true,
+      "why": "Copied as spoken, not normalised into a date. Turning 'somwar ko' into a calendar date is a decision the worker makes."
+    }
+  ],
+  "gate": {
+    "rule": "A record cannot be saved until the worker ticks that every field was checked against the spoken note.",
+    "enforced_by": "core/setu-core.js: canSave(fields, acknowledged)",
+    "no_bypass": true,
+    "why": "D12: the confirmation gate is an architectural invariant, not a backlog item. The rules fill and flag; the worker decides."
+  },
+  "invariants": [
+    "No field is filled unless a pattern in the note supports it.",
+    "A contradiction is always a question, never a resolution.",
+    "Not measured and not reported are values, distinct from blank.",
+    "The name is proposed, never asserted.",
+    "Nothing is saved without the confirmation.",
+    "Every record carries the note it was built from, so any field can be traced back to the words."
+  ],
+  "not_in_schema": [
+    "Clinical thresholds or advice: this is not a medical device.",
+    "A patient identifier beyond the household name the worker gives.",
+    "Sync state: the demo stores records in the browser only, so there is no queue state to describe.",
+    "The clarification-question cap (D6): specified for the AI path, not implemented in this build. See core/rules.md."
+  ]
+}
