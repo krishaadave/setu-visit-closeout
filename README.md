@@ -81,6 +81,17 @@ What it does: capture a visit note by speaking or by typing, check the transcrip
 
 What it is not: structuring is rule-based pattern matching on the device, not a language model. Voice capture uses the browser's speech service. The data is fictional and it is not a medical device.
 
+## The rules as code and as data
+
+The demo is the runnable artefact, but one HTML file is a poor place to read a rule set or to test one, so the rules are also here as code and as data:
+
+- `core/setu-core.js` is the demo's parser, copied verbatim, with a module export and the confirmation gate helper added. It has no DOM dependencies, so it runs under Node.
+- `schema/report_schema.json` names the ten fields, the three states, the gate and the invariants.
+- `core/rules.md` states each rule in words, with the decision it comes from and what it must refuse.
+- `tests/setu-core.test.js` runs 19 checks with no dependencies: `node tests/setu-core.test.js`.
+
+The rules are deterministic pattern matching on the device. No model is in this path and no network call is made.
+
 ## Repo map
 
 | File | What is in it |
@@ -89,6 +100,10 @@ What it is not: structuring is rule-based pattern matching on the device, not a 
 | [PRD-SUMMARY.md](PRD-SUMMARY.md) | Problem, users, scope, the eight features, the test gates, the open questions |
 | [NEXT.md](NEXT.md) | What is not done, and what I would measure first |
 | [demo/index.html](demo/index.html) | The working core, self-contained |
+| [core/setu-core.js](core/setu-core.js) | The same rule engine without the browser: the demo's parser copied verbatim, plus the confirmation gate |
+| [core/rules.md](core/rules.md) | The rules in words: what each may fill, what it must refuse, and which decision it comes from |
+| [schema/report_schema.json](schema/report_schema.json) | The ten fields, their states, the gate, and the invariants |
+| [tests/setu-core.test.js](tests/setu-core.test.js) | 19 checks of the rules and the gate, no dependencies: `node tests/setu-core.test.js` |
 
 ## Limits
 
