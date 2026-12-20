@@ -95,3 +95,6 @@ What it is not: structuring is rule-based pattern matching on the device, not a 
 Fictional data only. Not for real patient records. Not a medical device. Nothing is synced anywhere.
 
 Related: [setu-product-strategy](https://github.com/krishaadave/setu-product-strategy) is the 12 month vision and roadmap for this product, and [support-copilot-demo](https://github.com/krishaadave/support-copilot-demo) is a clickable demo of the support copilot workflow.
+
+
+Related: [setu-usage-and-iteration-record](https://github.com/krishaadave/setu-usage-and-iteration-record) is the record of who used Setu, what their pushback changed, and what the live build still gets wrong.
