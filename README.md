@@ -69,9 +69,11 @@ Not proven, and stated as not established in the project documents:
 
 ## The demo
 
-Live: https://setu-working-voice-to-report-demo.vercel.app
+Live: https://krishaadave.github.io/setu-visit-closeout/
 
 Local: open `demo/index.html` in Chrome. No build step and no dependencies.
+
+An earlier deployment on a different host is frozen at an older build. It is not maintained, and it does not carry later fixes, including the one that flags a note naming more than one person or age. Use the live link above.
 
 ![The structured report step](demo/screenshot.png)
 
