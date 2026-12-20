@@ -2,7 +2,7 @@
 
 Voice-first visit closeout for India's frontline health workers: speak the visit, get a checked report before you leave the doorstep.
 
-Status: working prototype and a pilot plan. Not launched. No outcome numbers yet, and this README says so rather than implying otherwise.
+Status: working prototype, used by 18 ASHA workers. No paid deployment, no outcome numbers, and this README says so rather than implying otherwise.
 
 Built as the major project of the BITSoM and Masai Product Management with Generative and Agentic AI programme (2026).
 
@@ -65,7 +65,7 @@ Not proven, and stated as not established in the project documents:
 - Sustained repeat usage.
 - Willingness of any buyer to pay.
 
-No pilot has run. No moderated usability test has been completed. The pilot design and its pass or kill gates exist, and are summarised in [PRD-SUMMARY.md](PRD-SUMMARY.md).
+18 ASHA workers have used it. That is use, not a pilot with outcome data: no moderated usability test has been completed, and no before and after numbers have been collected. The pilot design and its pass or kill gates exist, and are summarised in [PRD-SUMMARY.md](PRD-SUMMARY.md).
 
 ## The demo
 
