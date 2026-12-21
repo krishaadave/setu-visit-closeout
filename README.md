@@ -12,10 +12,10 @@ Built as the major project of the BITSoM and Masai Product Management with Gener
 
 The visit ends at the doorstep. The paperwork does not.
 
-- Reporting happens after hours, in a batch, from memory. Workers recall four to six visits at once, which is where households get mixed up.
+- Reporting happens after hours, in a batch, from memory. Workers recall four to six visits at once (my own account, not a sourced figure), which is where households get mixed up.
 - The same information is written three times: a notebook, the register, then the app.
 - Reports come back for missing fields. Blank is read as "forgot", not as "not applicable", so a field the worker never measured becomes a rejection.
-- A time-motion study cited in the project documents puts average register maintenance at 41 minutes per report.
+- A time-motion study cited in the project documents puts average register maintenance at 41 minutes per report. The study is not named in my records.
 
 The problem is not typing speed. It is re-writing: the same facts passing through three artefacts, then being checked for gaps after the fact.
 
@@ -44,7 +44,7 @@ Both are documented in [DECISIONS.md](DECISIONS.md), with the evidence and the p
 
 ## Market
 
-- TAM: about 1M ASHA workers nationally. This is the one sourced figure in the sizing.
+- TAM: about 1M ASHA workers nationally. This is the one figure in the sizing that is sourced rather than assumed; the source is not named in my records.
 - SAM: roughly 300,000 to 350,000. **Assumption**, not sourced.
 - SOM: one pilot district, roughly 150 to 400 workers. **Assumption**, not sourced.
 
