@@ -2,7 +2,7 @@
 
 Voice-first visit closeout for India's frontline health workers: speak the visit, get a checked report before you leave the doorstep.
 
-Status: working prototype, used by 18 ASHA workers. No paid deployment, no outcome numbers, and this README says so rather than implying otherwise.
+Status: working prototype, used by 18 ASHA workers in sessions in August 2026, with me beside each one, not on household visits. No paid deployment, no outcome numbers, and this README says so rather than implying otherwise.
 
 Built as the major project of the BITSoM and Masai Product Management with Generative and Agentic AI programme (2026).
 
@@ -67,6 +67,10 @@ Not proven, and stated as not established in the project documents:
 
 18 ASHA workers have used it. That is use, not a pilot with outcome data: no moderated usability test has been completed, and no before and after numbers have been collected. The pilot design and its pass or kill gates exist, and are summarised in [PRD-SUMMARY.md](PRD-SUMMARY.md).
 
+## What I would do
+
+Stop adding features and run the timed test: a moderated session with five to eight workers, the same visits done by hand and then on Setu, timed both ways. The cost is that the pilot stays at eighteen users in one district until that clears, and there is no revenue while it runs. The risk is that the test says the loop does not save time, which changes the product rather than the pitch. With another month I would have the number this whole value case rests on, net minutes saved per report with correction time included, measured by me rather than cited.
+
 ## The demo
 
 Live: https://krishaadave.github.io/setu-visit-closeout/
@@ -108,6 +112,7 @@ The rules are deterministic pattern matching on the device. No model is in this 
 | [DECISIONS.md](DECISIONS.md) | Ten research driven decisions, the evidence for each, and what changed from Phase 1 |
 | [PRD-SUMMARY.md](PRD-SUMMARY.md) | Problem, users, scope, the eight features, the test gates, the open questions |
 | [NEXT.md](NEXT.md) | What is not done, and what I would measure first |
+| [LIMITS.md](LIMITS.md) | What is recorded, what is not, and what the code here cannot show |
 | [demo/index.html](demo/index.html) | The working core, self-contained |
 | [core/setu-core.js](core/setu-core.js) | The same rule engine without the browser: the demo's parser copied verbatim, plus the confirmation gate |
 | [core/rules.md](core/rules.md) | The rules in words: what each may fill, what it must refuse, and which decision it comes from |
